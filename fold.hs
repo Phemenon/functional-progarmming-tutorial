@@ -4,7 +4,7 @@ lReverse l = foldl (flip (:)) [] l
 
 -- rewrite list reverse using right fold
 rReverse :: [a] -> [a]
-rReverse l = foldl (\acc x -> x : acc) [] l
+rReverse = foldr (\x acc -> acc ++ [x]) []
 
 -- which version is more efficient, and why?
     -- ans version ที่ใช้ left fold เพราะ left fold เป็น tale-recursion ทำให้ใช้ runtime น้อยกว่า version ที่ใช้ right fold
